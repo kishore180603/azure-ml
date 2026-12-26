@@ -6,13 +6,13 @@ suffix=${guid//[-]/}
 suffix=${suffix:0:18}
 
 # Set the necessary variables
-RESOURCE_GROUP="rg-ai300-l${suffix}"
+RESOURCE_GROUP="kisore180603-rg"
 RESOURCE_PROVIDER="Microsoft.MachineLearningServices"
 REGIONS=("eastus" "westus" "centralus" "northeurope" "westeurope")
 RANDOM_REGION=${REGIONS[$RANDOM % ${#REGIONS[@]}]}
-WORKSPACE_NAME="mlw-ai300-l${suffix}"
+WORKSPACE_NAME="Kishore1"
 COMPUTE_INSTANCE="ci${suffix}"
-COMPUTE_CLUSTER="aml-cluster"
+COMPUTE_CLUSTER="mlcompute"
 
 # Register the Azure Machine Learning resource provider in the subscription
 echo "Register the Machine Learning resource provider:"
