@@ -7,9 +7,9 @@ command: >-
   --metrics_output ${{outputs.metrics_output}}
 inputs:
   training_data:
-    type: uri_file
-    path: azureml://subscriptions/4645c6f7-6c24-4033-9dbd-45143e95a910/resourcegroups/kisore180603-rg/workspaces/Kishore1/datastores/workspaceblobstore/paths/UI/2026-12-20_115527_UTC/diabetes.csv
-  reg_rate: 0.02
+    type: uri_folder
+    path: azureml:diabetes-dev-folder@latest
+  reg_rate: 0.01
 outputs:
   metrics_output:
     type: uri_folder
