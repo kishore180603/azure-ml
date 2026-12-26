@@ -1,5 +1,5 @@
 name: Train model in prod (PR comment)
-
+#comment: Trigger training in prod when '/train-prod' is commented on a PR
 on:
   issue_comment:
     types: [created]
@@ -24,7 +24,7 @@ jobs:
           ref: refs/pull/${{ github.event.issue.number }}/head
 
       - name: Sign in to Azure
-        uses: azure/login@v2
+        uses: azure/login@v3
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
 
@@ -35,15 +35,15 @@ jobs:
       - name: Detect Azure ML workspace
         id: detect
         run: |
-          RG_NAME=$(az group list --query "[?starts_with(name,'rg-ai300-l')].name | [0]" -o tsv)
+          RG_NAME=$(az group list --query "[?starts_with(name,'kisore180603-rg')].name | [0]" -o tsv)
           if [ -z "$RG_NAME" ]; then
-            echo "No resource group starting with rg-ai300-l found." >&2
+            echo "No resource group starting with kisore180603-rg found." >&2
             exit 1
           fi
 
-          WS_NAME=$(az ml workspace list --resource-group "$RG_NAME" --query "[?starts_with(name,'mlw-ai300-l')].name | [0]" -o tsv)
+          WS_NAME=$(az ml workspace list --resource-group "$RG_NAME" --query "[?starts_with(name,'Kishore1')].name | [0]" -o tsv)
           if [ -z "$WS_NAME" ]; then
-            echo "No workspace starting with mlw-ai300-l found in $RG_NAME." >&2
+            echo "No workspace starting with Kishore1 found in $RG_NAME." >&2
             exit 1
           fi
 
