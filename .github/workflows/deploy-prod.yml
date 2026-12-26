@@ -57,7 +57,7 @@ jobs:
             exit 1
           fi
 
-          SUBSCRIPTION_ID=$(az account show --query id -o tsv)
+          SUBSCRIPTION_ID=4645c6f7-6c24-4033-9dbd-45143e95a910
 
           # unique, deterministic, region-safe name
           ENDPOINT_NAME="diabetes-endpoint-kishore1"
