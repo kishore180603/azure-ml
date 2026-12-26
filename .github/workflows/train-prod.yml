@@ -1,5 +1,5 @@
 name: Train model in prod (PR comment)
-
+#comment: Trigger training in prod when '/train-prod' is commented on a PR
 on:
   issue_comment:
     types: [created]
